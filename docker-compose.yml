@@ -11,6 +11,8 @@ services:
     volumes:
       - mssql-data:/var/opt/mssql
       - ./db/backup:/var/opt/mssql/backup:ro
+    restart: unless-stopped
+    stop_grace_period: 60s
 
   db-init:
     image: mcr.microsoft.com/mssql-tools
